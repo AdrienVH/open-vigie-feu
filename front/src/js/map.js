@@ -96,12 +96,30 @@ function transformStyle(previousStyle, style) {
   return style;
 }
 
+// ---------- Vue à l'ouverture : le Var (rade de Toulon) en 3D ----------
+// Vue inclinée vers le nord-ouest, de la presqu'île de Saint-Mandrier
+// jusqu'à La Ciotat. Le zoom s'adapte à la largeur de la carte pour garder
+// le même cadrage quelle que soit la taille de l'écran.
+const INITIAL_VIEW = {
+  center: [5.967, 43.128], // Toulon / La Valette-du-Var
+  pitch: 67.5,             // inclinaison, en degrés
+  bearing: -42.6,          // orientation : regard vers le nord-ouest
+};
+const INITIAL_ZOOM = 12.33;      // zoom de référence…
+const INITIAL_ZOOM_WIDTH = 2576; // …pour une carte de cette largeur (px)
+
+function initialZoom() {
+  const width = document.getElementById("map").clientWidth || INITIAL_ZOOM_WIDTH;
+  return INITIAL_ZOOM + Math.log2(width / INITIAL_ZOOM_WIDTH);
+}
+
 const map = new maplibregl.Map({
   container: "map",
-  center: [2.35, 46.6], // France métropolitaine
-  zoom: 5,
+  ...INITIAL_VIEW,
+  zoom: initialZoom(),
   minZoom: 5,
   maxZoom: 19,
+  maxPitch: 70, // la vue d'ouverture est inclinée à 67,5°
 });
 map.setStyle(STYLE_URL, { transformStyle });
 
@@ -138,12 +156,19 @@ class TerrainToggleControl {
     this.enabled = !this.enabled;
 
     if (this.enabled) {
-      this.map.setTerrain({ source: "mapterhorn-terrain", exaggeration: TERRAIN_EXAGGERATION });
+      this.enableTerrain();
       this.map.easeTo({ pitch: TERRAIN_PITCH, duration: 1000 });
     } else {
       this.map.setTerrain(null);
       this.map.easeTo({ pitch: 0, bearing: 0, duration: 1000 });
     }
+    this.update();
+  }
+
+  // Relief 3D sans animation : utilisé à l'ouverture de la page
+  enableTerrain() {
+    this.enabled = true;
+    this.map.setTerrain({ source: "mapterhorn-terrain", exaggeration: TERRAIN_EXAGGERATION });
     this.update();
   }
 
@@ -230,12 +255,16 @@ class BasemapControl {
 
 // Contrôles
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
-map.addControl(new TerrainToggleControl(), "top-right");
+const terrainControl = new TerrainToggleControl();
+map.addControl(terrainControl, "top-right");
 map.addControl(new maplibregl.FullscreenControl(), "top-right");
 map.addControl(new BasemapControl(), "bottom-left");
 
 // Résolue une seule fois, quand le style de la carte est chargé :
 // à attendre avant d'ajouter des sources ou des couches.
 export const mapReady = new Promise((resolve) => map.once("load", resolve));
+
+// La carte s'ouvre directement en 3D
+mapReady.then(() => terrainControl.enableTerrain());
 
 export default map;

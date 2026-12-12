@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=1024">
   <meta name="description" content="Documentation d'OpenVigieFeu : manuel d'utilisation et guide de développement">
   <title>Documentation — OpenVigieFeu</title>
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="documentation.css">
+  <script type="module" src="../js/lang-toggle.js"></script>
+  <script type="module" src="../js/about.js"></script>
 </head>
 <body class="doc-page">
   <header class="site-header">
@@ -22,6 +27,7 @@
     <nav class="header-links" aria-label="Liens">
       <a href="../index.html">Carte</a>
       <a href="index.html" aria-current="page">Documentation</a>
+      <a href="#a-propos" class="header-about" aria-haspopup="dialog">À propos</a>
       <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">Signaler un problème</a>
       <a class="header-github" href="https://github.com/VigieFeu/open-vigie-feu/" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -29,6 +35,10 @@
         </svg>
         GitHub
       </a>
+      <div class="lang-toggle" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" aria-pressed="true" title="Français">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
     </nav>
   </header>
 
@@ -65,7 +75,7 @@
   </main>
 
   <footer class="site-footer">
-    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.1</span> — version libre, gratuite et Open Source de VigieFeu</p>
+    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.2</span> — version libre, gratuite et Open Source de VigieFeu</p>
     <p class="footer-publisher">
       OpenVigieFeu, un produit édité par <a href="https://vigie-feu.fr">VigieFeu</a>
     </p>

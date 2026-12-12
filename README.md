@@ -75,6 +75,7 @@ front/
 ├── Dockerfile          # Image nginx servant front/src/
 └── src/
     ├── index.html      # Page unique : entête, menu d'outils, carte, panneaux, footer
+    ├── favicon.*       # Icône du site (SVG, ICO), plus apple-touch-icon.png
     ├── css/style.css   # Styles (variables de couleurs en tête de fichier)
     ├── img/            # Vignettes du sélecteur de fond de carte
     ├── documentation/  # Pages de documentation (accueil, manuel, guide de développement)

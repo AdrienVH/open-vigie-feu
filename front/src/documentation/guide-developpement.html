@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=1024">
   <meta name="description" content="Guide de développement d'OpenVigieFeu">
   <title>Guide de développement — OpenVigieFeu</title>
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="documentation.css">
+  <script type="module" src="../js/lang-toggle.js"></script>
+  <script type="module" src="../js/about.js"></script>
 </head>
 <body class="doc-page">
   <header class="site-header">
@@ -22,6 +27,7 @@
     <nav class="header-links" aria-label="Liens">
       <a href="../index.html">Carte</a>
       <a href="index.html">Documentation</a>
+      <a href="#a-propos" class="header-about" aria-haspopup="dialog">À propos</a>
       <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">Signaler un problème</a>
       <a class="header-github" href="https://github.com/VigieFeu/open-vigie-feu/" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -29,6 +35,10 @@
         </svg>
         GitHub
       </a>
+      <div class="lang-toggle" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" aria-pressed="true" title="Français">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
     </nav>
   </header>
 
@@ -112,6 +122,7 @@ python3 -m http.server 8000</code></pre>
 ├── Dockerfile              # Image nginx servant front/src/
 └── src/
     ├── index.html          # Page de la carte
+    ├── favicon.svg         # Icône du site (+ favicon.ico, apple-touch-icon.png)
     ├── css/style.css       # Styles du site
     ├── img/                # Vignettes du sélecteur de fond de carte
     ├── documentation/      # Pages de documentation (et leur style)
@@ -153,6 +164,15 @@ map.addSource(...);      // on peut ajouter sources et couches</code></pre>
             <p>N'utilisez pas <code>map.isStyleLoaded()</code> pour savoir si l'on peut ajouter une couche :
               cette méthode renvoie <code>false</code> tant que des tuiles sont en cours de chargement.</p>
           </div>
+
+          <h3>Vue à l'ouverture</h3>
+          <p>
+            La carte s'ouvre en 3D sur le Var (rade de Toulon). La position est réglée par les constantes
+            <code>INITIAL_VIEW</code> (centre, inclinaison, orientation), <code>INITIAL_ZOOM</code> et
+            <code>INITIAL_ZOOM_WIDTH</code>. Le zoom s'adapte à la largeur de la carte
+            (<code>INITIAL_ZOOM + log2(largeur / INITIAL_ZOOM_WIDTH)</code>) pour garder le même cadrage
+            sur tous les écrans. Le relief 3D est activé dès que <code>mapReady</code> est résolue.
+          </p>
 
           <h3>Style et transformations</h3>
           <p>
@@ -450,7 +470,7 @@ docker run -t -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend \
   </main>
 
   <footer class="site-footer">
-    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.1</span> — version libre, gratuite et Open Source de VigieFeu</p>
+    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.2</span> — version libre, gratuite et Open Source de VigieFeu</p>
     <p class="footer-publisher">
       OpenVigieFeu, un produit édité par <a href="https://vigie-feu.fr">VigieFeu</a>
     </p>

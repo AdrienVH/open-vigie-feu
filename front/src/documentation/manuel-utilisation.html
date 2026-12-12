@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=1024">
   <meta name="description" content="Manuel d'utilisation d'OpenVigieFeu">
   <title>Manuel d'utilisation — OpenVigieFeu</title>
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="documentation.css">
+  <script type="module" src="../js/lang-toggle.js"></script>
+  <script type="module" src="../js/about.js"></script>
 </head>
 <body class="doc-page">
   <header class="site-header">
@@ -22,6 +27,7 @@
     <nav class="header-links" aria-label="Liens">
       <a href="../index.html">Carte</a>
       <a href="index.html">Documentation</a>
+      <a href="#a-propos" class="header-about" aria-haspopup="dialog">À propos</a>
       <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">Signaler un problème</a>
       <a class="header-github" href="https://github.com/VigieFeu/open-vigie-feu/" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -29,6 +35,10 @@
         </svg>
         GitHub
       </a>
+      <div class="lang-toggle" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" aria-pressed="true" title="Français">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
     </nav>
   </header>
 
@@ -74,12 +84,28 @@
           <h3>L'écran</h3>
           <ul>
             <li><strong>L'entête</strong>, en haut, donne accès à la carte, à cette documentation,
-              au signalement d'un problème et au code source sur GitHub.</li>
+              au signalement d'un problème et au code source sur GitHub. Tout à droite, le sélecteur
+              <strong>FR / EN</strong> permet de choisir la langue du site (voir ci-dessous).</li>
             <li><strong>La barre d'outils</strong>, juste en dessous, regroupe les cinq outils.
               Un clic sur un outil l'ouvre ; un second clic le referme. L'outil ouvert est surligné en orange.</li>
             <li><strong>La carte</strong> occupe le reste de l'écran. Les panneaux des outils s'affichent
               en haut à gauche, les boutons de la carte en haut à droite et le choix du fond de carte en bas à gauche.</li>
           </ul>
+
+          <h3>Changer de langue</h3>
+          <p>
+            OpenVigieFeu est disponible en <strong>français</strong> et en <strong>anglais</strong>.
+            Pour changer de langue, cliquez sur <strong>FR</strong> ou <strong>EN</strong> en haut à droite
+            de l'entête : la langue choisie est surlignée en orange.
+          </p>
+          <p>
+            Votre choix est mémorisé par le navigateur : il s'applique à toutes les pages du site,
+            y compris cette documentation, et est conservé lors de vos prochaines visites.
+          </p>
+          <div class="doc-tip">
+            <p>Le choix de la langue est enregistré séparément dans chaque navigateur. Si vous utilisez
+              OpenVigieFeu sur un autre ordinateur, sélectionnez à nouveau votre langue.</p>
+          </div>
 
           <h3>Se déplacer sur la carte</h3>
           <table>
@@ -104,16 +130,18 @@
 
         <section id="fonds-de-carte">
           <h2>2. Fonds de carte</h2>
-          <p>Le sélecteur en bas à gauche de la carte propose deux fonds :</p>
-          <ul>
-            <li><strong>Plan</strong> : la carte OpenStreetMap (routes, villes, forêts, cours d'eau…),
-              avec un ombrage qui fait ressortir le relief. C'est le fond affiché par défaut.</li>
-            <li><strong>Photo</strong> : les photographies aériennes de l'IGN. Les noms des lieux et les
-              numéros de routes restent affichés par-dessus pour se repérer.</li>
-          </ul>
-          <p>Le fond choisi est entouré d'orange. Les tracés des outils restent visibles quel que soit le fond.</p>
-          <div class="doc-warning">
-            <p>La photo aérienne ne couvre que la France (métropole et outre-mer). Hors de France, la carte reste vide en mode Photo.</p>
+          <div lang="en">
+            <p>The selector in the bottom left corner of the map offers two basemaps:</p>
+            <ul>
+              <li><strong>Plan</strong>: the OpenStreetMap map (roads, towns, forests, rivers…),
+                with hillshading that brings out the terrain. This is the default basemap.</li>
+              <li><strong>Photo</strong>: aerial photographs from IGN. Place names and
+                road numbers stay displayed on top to help you find your way.</li>
+            </ul>
+            <p>The selected basemap is outlined in orange. Tool drawings remain visible whichever basemap is selected.</p>
+            <div class="doc-warning">
+              <p>Aerial photography only covers France (mainland and overseas territories). Outside France, the map stays blank in Photo mode.</p>
+            </div>
           </div>
         </section>
 
@@ -125,6 +153,10 @@
             <figcaption>La vue 3D, ici dans les Alpes.</figcaption>
           </figure>
 
+          <p>
+            À l'ouverture, la carte est déjà en 3D, centrée sur le Var : elle montre la rade de Toulon,
+            vue en direction du nord-ouest.
+          </p>
           <p>
             Le bouton <strong>3D</strong>, en haut à droite, met le relief en volume et incline la vue.
             Le bouton devient orange. Le relief est accentué une fois et demie pour être plus lisible.
@@ -386,7 +418,7 @@
   </main>
 
   <footer class="site-footer">
-    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.1</span> — version libre, gratuite et Open Source de VigieFeu</p>
+    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.2</span> — version libre, gratuite et Open Source de VigieFeu</p>
     <p class="footer-publisher">
       OpenVigieFeu, un produit édité par <a href="https://vigie-feu.fr">VigieFeu</a>
     </p>

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=1024">
   <meta name="description" content="OpenVigieFeu : version libre, gratuite et Open Source de VigieFeu">
   <title>OpenVigieFeu</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/map.js"></script>
@@ -14,6 +17,9 @@
   <script type="module" src="js/profile.js"></script>
   <script type="module" src="js/measure.js"></script>
   <script type="module" src="js/dfci.js"></script>
+  <script type="module" src="js/connection-lost.js"></script>
+  <script type="module" src="js/lang-toggle.js"></script>
+  <script type="module" src="js/about.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,6 +35,7 @@
     <nav class="header-links" aria-label="Liens">
       <a href="index.html" aria-current="page">Carte</a>
       <a href="documentation/index.html">Documentation</a>
+      <a href="#a-propos" class="header-about" aria-haspopup="dialog">À propos</a>
       <a href="https://github.com/VigieFeu/open-vigie-feu/issues" target="_blank" rel="noopener">Signaler un problème</a>
       <a class="header-github" href="https://github.com/VigieFeu/open-vigie-feu/" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -36,6 +43,10 @@
         </svg>
         GitHub
       </a>
+      <div class="lang-toggle" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" aria-pressed="true" title="Français">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
     </nav>
   </header>
 
@@ -205,10 +216,26 @@
   </main>
 
   <footer class="site-footer">
-    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.1</span> — version libre, gratuite et Open Source de VigieFeu</p>
+    <p><strong>OpenVigieFeu</strong> <span class="footer-version" title="Version actuelle du site">v1.2</span> — version libre, gratuite et Open Source de VigieFeu</p>
     <p class="footer-publisher">
       OpenVigieFeu, un produit édité par <a href="https://vigie-feu.fr">VigieFeu</a>
     </p>
   </footer>
+
+  <!-- Fausse perte de connexion (js/connection-lost.js) : couvre toute la page,
+       ne peut pas être fermée, seul le rafraîchissement de la page est proposé. -->
+  <div id="connection-lost" class="connection-lost" hidden>
+    <div class="error-modal-box" role="alertdialog" aria-modal="true"
+         aria-labelledby="connection-lost-title" aria-describedby="connection-lost-message">
+      <div class="error-modal-icon" aria-hidden="true">!</div>
+      <h2 id="connection-lost-title" class="error-modal-title">Connexion perdue</h2>
+      <p id="connection-lost-message" class="error-modal-message">
+        La connexion avec le serveur a été interrompue.
+        Rafraîchissez la page pour continuer.
+      </p>
+      <p id="connection-lost-details" class="error-modal-details"></p>
+      <button type="button" id="connection-lost-reload" class="error-modal-button">Rafraîchir la page</button>
+    </div>
+  </div>
 </body>
 </html>
