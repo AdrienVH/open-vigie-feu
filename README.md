@@ -8,7 +8,7 @@ données et des logiciels ouverts.
 > architecture, contribution) sera publiée sur le site, dans la page
 > `documentation/index.html`. Ce README n'en donne que l'essentiel.
 
-## Fonctionnalités
+## Fonctionnalités Test
 
 **Carte**
 
