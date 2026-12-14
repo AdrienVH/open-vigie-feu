@@ -1,4 +1,4 @@
-# OpenVigieFeu
+# OpenVigieFeu Test
 
 Version libre, gratuite et Open Source de [VigieFeu](https://vigie-feu.fr) : une carte web
 pour la prévention et la surveillance des feux de forêt, construite uniquement avec des
